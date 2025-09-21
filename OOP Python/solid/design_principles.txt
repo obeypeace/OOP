@@ -1,0 +1,78 @@
+The SOLID principles are a set of guidelines for writing better software. 
+They help make code easier to understand, maintain, and extend. Let's break down each principle using simple real-life analogies:
+
+
+
+Single Responsibility Principle (SRP)
+Analogy: Think of a pencil. A pencil’s job is to write or draw. You wouldn’t use it to fix your car or cook dinner. 
+If a pencil starts doing too many things, it won't be good at any of them.
+Explanation: In programming, a class or function should do one thing and do it well. 
+If it tries to do too much, it becomes confusing and harder to maintain.
+
+
+
+Open/Closed Principle (OCP)
+Analogy: Consider a smartphone. You can install new apps without changing the phone itself. 
+The phone is designed to be extended with new features (apps) without modifying its core design.
+Explanation: Software entities (like classes or functions) should be open for extension but closed for modification. 
+This means you should be able to add new features without changing existing code, reducing the risk of introducing bugs.
+
+
+
+Liskov Substitution Principle (LSP)
+Analogy: Imagine a sports team. If a coach replaces one player with another, the game should continue without any problems. 
+The new player should be able to perform the same role as the one they replaced.
+Explanation: Subtypes should be substitutable for their base types without altering the correctness of the program. 
+If a subclass is used in place of a parent class, the program should work as expected.
+
+
+
+Interface Segregation Principle (ISP)
+Analogy: Think about different kitchen appliances. A blender blends, a toaster toasts, and a coffee maker brews coffee. 
+Each appliance has a specific set of functions. You wouldn’t want a single appliance to do all these jobs because it would be complicated to use.
+Explanation: Clients (classes or functions) should not be forced to depend on interfaces they don’t use. 
+It's better to have many small, specific interfaces rather than one large, general-purpose one.
+
+
+
+Dependency Inversion Principle (DIP)
+Analogy: Consider a home theater system. You can connect different brands of speakers, DVD players, 
+or game consoles because they all use standard connections (like HDMI). 
+The system doesn’t rely on a specific brand.
+Explanation: High-level modules should not depend on low-level modules. Both should depend on abstractions. 
+This principle encourages decoupling by relying on interfaces or abstract classes rather than concrete implementations, 
+making the system more flexible and easier to modify.
+
+By using these simple analogies, the SOLID principles become easier to understand and apply to software development. 
+They help ensure that the software is organized, flexible, and easy to maintain, just like using the right tool for the right job in everyday life.
+
+# ------------------------DIP
+# DIP is not followed here
+class EmailService:
+    def send_email(self, message):
+        print("sending email")
+
+class User:
+    def __init__(self):
+        self.email_Service = EmailService() # direct dependency
+
+    def notify(self, message):
+        self.email_Service.send_email(message)
+
+# DIP is followed here
+def send_email(self, message):
+    print("sending email")
+
+def send_sms(self, sms):
+    print("sending sms")
+
+class User:
+    def __init__(self, notify_function):
+        self.notify_function = notify_function # direct on function not implementation
+
+    def notify(self, message):
+        self.notify_function(message)
+
+# usage
+user_with_email = User(send_email)
+user_with_email.notify("welcome to our service")

@@ -1,0 +1,15 @@
+# class 1
+we want a prog to run in the background
+monitors weather on a set schedule
+
+# class 2 
+the prog shall contact a weather API and retriev the weather, 
+which will be stored in an appropriate structure
+
+# class 3
+pandas will be used ot store the data in csv
+
+
+Storage class - will handle pandas by the driver class
+main driver class  - this will use the scheduler and call the weather and storage class
+weather class - will handle all communication with the weather API passing its findings to the drive class
